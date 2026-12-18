@@ -1,197 +1,127 @@
-# Smart_Eye_Typing
- 👁️ EyeType — Accessible Gaze Typing
+# EyeType — Smart Eye Typing Application
 
-EyeType is an accessibility-focused eye-gaze typing application that allows users to type using their eye movements instead of a traditional keyboard.
+An accessibility-focused desktop application that lets a user compose text through eye-gaze interaction instead of a physical keyboard.
 
-The application uses a webcam to track facial and eye landmarks with MediaPipe, estimates the user's gaze direction, and maps the gaze position to an on-screen virtual keyboard. A key is selected when the user maintains their gaze on it for 1.3 seconds.
+## Project overview
 
- ✨ Features
+EyeType uses a webcam and MediaPipe Face Landmarker to detect facial landmarks, estimates relative eye position, and maps the gaze position to an on-screen QWERTY keyboard. A key is activated after the user keeps their gaze on it for approximately **1.3 seconds**.
 
-* 👁️ Real-time eye-gaze tracking using a webcam
-* 🎯 Four-direction gaze calibration
-* ⌨️ On-screen QWERTY virtual keyboard
-* ⏱️ 1.3-second gaze dwell selection
-* 🔤 Text input using eye movements
-* 🔊 Text-to-speech functionality
-* ⌫ Backspace, Space, Enter, and Clear controls
-* 📷 Live camera preview
-* 💻 Desktop GUI built with Tkinter
-* ♿ Designed with accessible communication in mind
+This is an academic prototype demonstrating an alternative human-computer interaction method. It is not a medical or clinical assistive device.
 
-🛠️ Technologies Used
+## Features
 
-* **Python**
-* **Tkinter** — Graphical User Interface
-* **OpenCV** — Webcam and image processing
-* **MediaPipe Tasks** — Face and eye landmark detection
-* **Pillow (PIL)** — Camera frame display
-* **pyttsx3** — Text-to-speech
-* **NumPy / Python standard libraries** — Supporting processing and utilities
+- Live webcam preview with face-landmark tracking
+- Four-direction gaze calibration (left, right, up, down)
+- On-screen QWERTY keyboard
+- Gaze-based key selection using dwell timing
+- Message editing controls: Space, Backspace, Clear and Enter
+- Text-to-speech using `pyttsx3`
+- Tkinter desktop interface
 
- 🧠 How It Works
+## Technology stack
 
-The application follows these steps:
+- Python
+- Tkinter / ttk
+- OpenCV
+- MediaPipe Tasks (Face Landmarker)
+- Pillow
+- pyttsx3
+- Python standard library
 
-1. Start the Camera
-
-   * The webcam captures the user's face in real time.
-   * MediaPipe Face Landmarker detects facial landmarks.
-
-2. Calibrate Gaze
-
-   * The user looks:
-
-     * Left
-     * Right
-     * Up
-     * Down
-   * The application records the corresponding eye positions.
-
-3. Estimate Gaze
-
-   * Eye landmark positions are converted into normalized horizontal and vertical gaze coordinates.
-
-4. Map Gaze to Keyboard
-
-   * The normalized gaze coordinates are mapped onto the virtual keyboard.
-
-5. Dwell Selection
-
-   * A keyboard key is highlighted when the user's gaze points toward it.
-   * Keeping the gaze on the key for 1.3 seconds activates it.
-
-6. Create a Message
-
-   * Selected letters are added to the message box.
-   * The user can also use Space, Backspace, Clear, and Enter.
-
-7. Text-to-Speech
-
-   * The completed message can be spoken aloud using the Speak Message feature.
-
- 📋 Requirements
-
-* Python 3.9+
-* Working webcam
-* Good and reasonably even lighting
-* Windows/macOS/Linux desktop environment
-
- 📦 Installation
-
- 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR-USERNAME/EyeType.git
-cd EyeType
-```
-
- 2. Install dependencies
-
-```bash
-pip install opencv-python mediapipe pillow pyttsx3
-```
-
- 3. Run the application
-
-```bash
-python eye_typing.py
-```
-
-The application automatically downloads the required MediaPipe Face Landmarker model the first time the camera is started.
-
- 🎮 How to Use
-
- Step 1 — Start Camera
-
-Click:
-
-Start / Stop Camera
-
-Make sure your face is clearly visible to the webcam.
-
- Step 2 — Calibrate
-
-Click:
-
-Calibrate Gaze
-
-Follow the instructions and look in the requested directions while keeping your head relatively still.
-
- Step 3 — Start Typing
-
-Look at a key on the virtual keyboard.
-
-The key will become highlighted.
-
-Hold your gaze on the key for approximately 1.3 seconds to select it.
-
-Step 4 — Continue Typing
-
-After a key is selected, look away and then look at the next key.
-
- Step 5 — Speak the Message
-
-After creating your message, click:
-
-Speak Message
-
-The application will attempt to read the message aloud.
-
- 📁 Project Structure
+## Repository structure
 
 ```text
-EyeType/
-│
-├── eye_typing.py
-├── face_landmarker.task     # downloaded automatically
-└── README.md
+Smart_Eye_Typing/
+├── README.md
+└── SmartEyeTypeProj/
+    ├── eye_typing.py
+    └── face_landmarker.task
 ```
 
-🎯 Project Objective
+The MediaPipe model file is included in `SmartEyeTypeProj/` in this repository.
 
-The main objective of EyeType is to explore an alternative communication method for people who may have difficulty using a conventional keyboard or mouse.
+## Requirements
 
-By combining computer vision, eye-gaze estimation, and a virtual keyboard, the project demonstrates how human-computer interaction can be made more accessible.
+- Python 3.9 or newer (use a Python version supported by the installed MediaPipe release)
+- A working webcam
+- Adequate, even lighting
+- Windows, macOS or Linux desktop session
 
- 🚀 Future Improvements
+## Setup and run
 
-Possible future improvements include:
+Clone the repository:
 
-* More accurate gaze estimation
-* Personalized calibration
-* Blink-based selection
-* Adjustable dwell time
-* Word prediction and autocomplete
-* Multiple keyboard layouts
-* Improved noise and head-movement handling
-* Custom accessibility settings
-* Better speech controls
-* Support for additional languages
-* More advanced gaze tracking using machine-learning models
+```bash
+git clone https://github.com/Supriya-redd/Smart_Eye_Typing.git
+cd Smart_Eye_Typing
+```
 
-⚠️ Limitations
+Create and activate a virtual environment (recommended):
 
-The accuracy of gaze selection can depend on:
+**Windows PowerShell**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-* Webcam quality
-* Lighting conditions
-* Distance from the camera
-* Face position
-* Head movement
-* Individual eye characteristics
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-The current implementation uses a relatively simple four-direction calibration approach, so it is intended primarily as a prototype / accessibility project rather than a clinical-grade eye-tracking system.
+Install the dependencies:
 
- 👩‍💻 Author
+```bash
+python -m pip install opencv-python mediapipe pillow pyttsx3
+```
 
-Alla Supriya
+Run the application from the repository root:
 
-B.Tech — Computer Science Engineering
-GITAM University, Bengaluru
+```bash
+python SmartEyeTypeProj/eye_typing.py
+```
 
-📌 Project
+## How to use
 
-Smart Eye Typing Application Using Eye Gaze Recognition and Virtual Keyboard
+1. Launch the application and choose **Start / Stop camera**.
+2. Keep your face visible in the webcam preview with reasonably even lighting.
+3. Choose **Calibrate gaze** and follow the left, right, up and down prompts.
+4. Look at a key on the virtual keyboard. The key is highlighted as the gaze position is mapped to the keyboard.
+5. Keep your gaze steady on the key for about 1.3 seconds to activate it.
+6. Look toward another key to continue typing.
+7. Use the editing controls as needed and choose **Speak message** to read the composed text aloud.
 
+## How it works
 
-⭐ If you find this project interesting, consider giving the repository a star!
+1. OpenCV captures webcam frames.
+2. MediaPipe Face Landmarker detects facial landmarks.
+3. Eye landmark coordinates are used to estimate normalized horizontal and vertical eye position.
+4. Four-direction calibration establishes gaze reference values.
+5. The estimated gaze position is mapped to the nearest virtual keyboard key.
+6. A dwell timer activates the selected key after the gaze remains on it long enough.
+
+## Limitations
+
+- Gaze estimates can be affected by webcam quality, lighting, head movement, camera placement and individual differences.
+- The current calibration uses four directional samples and a simple coordinate mapping; it may not be accurate for every user or screen.
+- This prototype is intended for learning and demonstration, not as a replacement for medically validated assistive technology.
+- Camera and speech functionality depend on local device permissions and supported system audio components.
+
+## Possible future improvements
+
+- More robust calibration and gaze smoothing
+- Adjustable dwell time and keyboard layouts
+- Word prediction and text suggestions
+- Better handling of head movement and varying lighting
+- Accessibility settings and additional language support
+
+## Author
+
+**Alla Supriya**  
+B.Tech, Computer Science and Engineering — GITAM University
+
+## Project links
+
+- [Source code](https://github.com/Supriya-redd/Smart_Eye_Typing)
+- [Python entry point](https://github.com/Supriya-redd/Smart_Eye_Typing/blob/main/SmartEyeTypeProj/eye_typing.py)
